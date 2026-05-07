@@ -1,16 +1,44 @@
-# React + Vite
+# LUSH Watermelon — Immersive 3D Parallax Experience
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A premium, cinematic landing page for a luxury beverage brand featuring high-performance scroll-driven 3D animations.
 
-Currently, two official plugins are available:
+## 🚀 Live Demo
+Deploy this project on Vercel with one click:
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/import?repository-url=https://github.com/AbhayMParmar/LUSH-Watermelon-Immersive-3D-Parallax-Experience)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## ✨ Features
+- **Scroll-Driven 3D Experience:** Custom HTML5 Canvas engine rendering 208 high-quality frames.
+- **Ultra-Smooth Motion:** Implements LERP (Linear Interpolation) for buttery-smooth scrolling.
+- **Dynamic Flavor Switching:** Switch between Classic, Mint, and Lime variants with instant UI updates.
+- **Glassmorphic Design:** Modern, transparent UI layer with responsive micro-animations.
+- **Fully Responsive:** Optimized for all screen sizes.
 
-## React Compiler
+## 🛠️ Tech Stack
+- **Framework:** [React.js](https://reactjs.org/)
+- **Build Tool:** [Vite](https://vitejs.dev/)
+- **Animation:** Custom Canvas Engine + Framer Motion
+- **Styling:** CSS3 (Glassmorphism + Flexbox/Grid)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 📦 Installation
 
-## Expanding the ESLint configuration
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/AbhayMParmar/LUSH-Watermelon-Immersive-3D-Parallax-Experience.git
+   ```
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Start the development server:
+   ```bash
+   npm run dev
+   ```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 🚀 Deployment
+This project is configured for easy deployment on **Vercel**. 
+1. Push your code to GitHub.
+2. Import the project in Vercel.
+3. Vercel will automatically detect the Vite configuration and deploy your site.
+
+## 📄 License
+This project is for portfolio demonstration purposes.

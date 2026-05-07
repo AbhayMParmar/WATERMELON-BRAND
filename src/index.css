@@ -1,0 +1,245 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500&display=swap');
+
+:root {
+  --font-heading: 'Outfit', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --bg-dark: #050505;
+  --text-main: #ffffff;
+  --text-muted: #888888;
+  --nav-bg: rgba(5, 5, 5, 0.6);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  background: var(--bg-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: #222;
+  border-radius: 4px;
+}
+
+/* Base layouts */
+.hero-scroll-container {
+  height: 400vh; /* creates scrollable area for parallax */
+  position: relative;
+}
+
+.hero-ui-layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none; /* Let clicks pass through if needed, UI components re-enable pointer-events */
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Typography utilities */
+.text-gradient {
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Glassmorphism */
+.glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.below-the-fold {
+  position: relative;
+  z-index: 20;
+  background-color: var(--bg-dark);
+}
+
+/* Navbar Links Hover/Active Effect */
+.nav-link {
+  color: #e5e5e5;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  position: relative;
+  padding-bottom: 6px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #FF3B3B;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #FF3B3B;
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 1024px) {
+  /* Tablet Adjustments */
+  .hero-scroll-container {
+    height: 300vh;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Mobile Adjustments */
+  .hero-scroll-container {
+    height: 250vh;
+  }
+  
+  .responsive-grid-2 {
+    grid-template-columns: 1fr !important;
+  }
+  
+  .responsive-section {
+    padding: 60px 5vw !important;
+  }
+  
+  .responsive-heading {
+    fontSize: 2.2rem !important;
+  }
+
+  .responsive-hero-container {
+    width: 100vw !important;
+    padding: 15vh 5vw 0 5vw !important;
+    align-items: center !important;
+    text-align: center;
+  }
+  
+  .responsive-hero-content {
+    align-items: center !important;
+  }
+
+  .responsive-hero-title {
+    font-size: 2.8rem !important;
+  }
+  
+  .responsive-hero-desc {
+    font-size: 1rem !important;
+  }
+  
+  /* Variant Nav on Mobile */
+  .hero-ui-layer {
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+  }
+
+  .responsive-variant-nav-container {
+    padding-right: 0 !important;
+    padding-bottom: 5vh !important;
+    flex-direction: column !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
+    height: auto !important;
+    width: 100vw !important;
+    position: absolute;
+    bottom: 40px;
+    gap: 20px !important;
+  }
+
+  .responsive-variant-index {
+    display: none !important;
+  }
+
+  .responsive-variant-controls {
+    flex-direction: row !important;
+  }
+
+  .responsive-variant-indicators {
+    flex-direction: row !important;
+  }
+
+  .responsive-variant-divider {
+    width: 40px !important;
+    height: 1px !important;
+  }
+
+  .hero-socials-mobile-hide {
+    display: none !important;
+  }
+  
+  .responsive-footer-container {
+    flex-direction: column;
+    gap: 30px !important;
+  }
+
+  .responsive-footer-col {
+    flex: 1 1 auto !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+  }
+
+  /* Hamburger Menu Styles */
+  .mobile-menu-btn {
+    display: block !important;
+    background: transparent;
+    border: none;
+    color: white;
+    cursor: pointer;
+    z-index: 10001;
+  }
+
+  .desktop-links {
+    display: none !important;
+  }
+
+  .mobile-nav-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(5, 5, 5, 0.98);
+    backdrop-filter: blur(20px);
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+  }
+}
+
+@media (min-width: 769px) {
+  .mobile-menu-btn {
+    display: none !important;
+  }
+}
+

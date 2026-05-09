@@ -14,6 +14,7 @@ function App() {
   const [activeVariantIndex, setActiveVariantIndex] = useState(0);
   const [progress, setProgress] = useState(0);
   const [loading, setLoading] = useState(true);
+  const [loadingProgress, setLoadingProgress] = useState(0);
   
   const targetProgress = useRef(0);
   const currentProgress = useRef(0);
@@ -56,11 +57,15 @@ function App() {
 
   return (
     <>
-      {loading && <LoadingScreen onLoaded={() => setLoading(false)} />}
+      {loading && <LoadingScreen onLoaded={() => setLoading(false)} progress={loadingProgress} />}
       <Navbar />
       
       <div className="hero-scroll-container">
-        <ParallaxCanvas activeVariant={activeVariant} progress={progress} />
+        <ParallaxCanvas 
+          activeVariant={activeVariant} 
+          progress={progress} 
+          onProgress={setLoadingProgress}
+        />
         
         <div className="hero-ui-layer">
           <OverlayContent variant={activeVariant} progress={progress} />

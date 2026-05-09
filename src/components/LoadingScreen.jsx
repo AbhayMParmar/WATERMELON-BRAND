@@ -1,26 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
-const LoadingScreen = ({ onLoaded }) => {
-  const [progress, setProgress] = useState(0);
-
+const LoadingScreen = ({ onLoaded, progress }) => {
   useEffect(() => {
-    // Simulate loading for the first X frames to ensure smooth initial render
-    let currentProgress = 0;
-    const interval = setInterval(() => {
-      currentProgress += Math.random() * 15;
-      if (currentProgress >= 100) {
-        currentProgress = 100;
-        clearInterval(interval);
-        setTimeout(() => {
-          onLoaded();
-        }, 600); // short delay after reaching 100%
-      }
-      setProgress(Math.floor(currentProgress));
-    }, 200);
-
-    return () => clearInterval(interval);
-  }, [onLoaded]);
+    if (progress >= 100) {
+      setTimeout(() => {
+        onLoaded();
+      }, 800); // Give it a bit more time for smooth exit
+    }
+  }, [progress, onLoaded]);
 
   return (
     <AnimatePresence>
